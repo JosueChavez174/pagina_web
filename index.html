@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío Integrador - Cálculo I</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <h1>Desafío Integrador — Cálculo I</h1>
+            <p>Calculadora Interactiva de Errores, Series de Taylor y Propagación</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- EJERCICIO 1 -->
+        <section class="card">
+            <div class="card-header">
+                <h2>Ejercicio 1 — Error absoluto, relativo y propagación</h2>
+            </div>
+            <div class="card-body">
+                <p class="problem-statement">
+                    Un ingeniero mide el lado de una placa cuadrada (<i>A = x²</i>) obteniendo el valor medido <b>x<sub>a</sub></b> y el valor de referencia <b>x<sub>v</sub></b>.
+                </p>
+
+                <div class="inputs-grid">
+                    <div class="input-group">
+                        <label for="e1_xa">Lado medido (x<sub>a</sub>):</label>
+                        <input type="number" id="e1_xa" value="12.4" step="0.01">
+                        <span class="unit">cm</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="e1_xv">Valor referencia (x<sub>v</sub>):</label>
+                        <input type="number" id="e1_xv" value="12.5" step="0.01">
+                        <span class="unit">cm</span>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="calcularEjercicio1()">Calcular Ejercicio 1</button>
+
+                <div class="results-box">
+                    <h3>Resultados y Resolución:</h3>
+                    <div class="result-item" id="e1_out_a">a) Error absoluto (E<sub>a</sub>): <span>-</span></div>
+                    <div class="result-item" id="e1_out_b">b) Error relativo porcentual (E<sub>r</sub>%): <span>-</span></div>
+                    <div class="result-item" id="e1_out_c">c) Error absoluto propagado al área (ΔA ≈ |A'(x<sub>v</sub>)|·Δx): <span>-</span></div>
+                    <div class="result-item" id="e1_out_d">d) Error relativo porcentual del área (E<sub>r</sub>(A)%): <span>-</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EJERCICIO 2 -->
+        <section class="card">
+            <div class="card-header">
+                <h2>Ejercicio 2 — Taylor, error de aproximación y residuo de Lagrange</h2>
+            </div>
+            <div class="card-body">
+                <p class="problem-statement">
+                    Para la función <i>f(x) = e<sup>x</sup></i> alrededor de <i>a = 0</i>, calcule las aproximaciones por Polinomios de Taylor de grado 1 y 2, y estime la cota superior del error con el residuo de Lagrange.
+                </p>
+
+                <div class="inputs-grid">
+                    <div class="input-group">
+                        <label for="e2_x">Punto a evaluar (x):</label>
+                        <input type="number" id="e2_x" value="0.3" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label for="e2_a">Centro de desarrollo (a):</label>
+                        <input type="number" id="e2_a" value="0" readonly class="readonly-input">
+                    </div>
+                </div>
+
+                <button class="btn" onclick="calcularEjercicio2()">Calcular Ejercicio 2</button>
+
+                <div class="results-box">
+                    <h3>Resultados y Resolución:</h3>
+                    <div class="result-item">a) Polinomios: <b>P<sub>1</sub>(x) = 1 + x</b>, &nbsp; <b>P<sub>2</sub>(x) = 1 + x + x²/2</b></div>
+                    <div class="result-item">b) Aproximaciones:
+                        <br>&bull; P<sub>1</sub>(x) = <span id="e2_p1_val">-</span>
+                        <br>&bull; P<sub>2</sub>(x) = <span id="e2_p2_val">-</span>
+                    </div>
+                    <div class="result-item">c) Comparación con valor real (e<sup>x</sup> = <span id="e2_real_val">-</span>):
+                        <br>&bull; Para P<sub>1</sub>: E<sub>a</sub> = <span id="e2_ea1">-</span>, &nbsp; E<sub>r</sub> = <span id="e2_er1">-</span>%
+                        <br>&bull; Para P<sub>2</sub>: E<sub>a</sub> = <span id="e2_ea2">-</span>, &nbsp; E<sub>r</sub> = <span id="e2_er2">-</span>%
+                    </div>
+                    <div class="result-item">d) Cota del Residuo de Lagrange (R<sub>2</sub>(x) ≤ (e<sup>x</sup> / 3!) · x³):
+                        <br>&bull; Cota Superior: <span id="e2_cota">-</span>
+                        <br>&bull; Comparación: La cota (<span id="e2_cota_cmp">-</span>) es ≥ al error absoluto real de P<sub>2</sub> (<span id="e2_ea2_cmp">-</span>).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EJERCICIO 3 -->
+        <section class="card">
+            <div class="card-header">
+                <h2>Ejercicio 3 — Síntesis integradora (Péndulo Simple)</h2>
+            </div>
+            <div class="card-body">
+                <p class="problem-statement">
+                    Estimación experimental de la gravedad mediante un péndulo simple: <i>g = 4π²L / T²</i>.
+                </p>
+
+                <div class="inputs-grid">
+                    <div class="input-group">
+                        <label for="e3_L">Longitud (L):</label>
+                        <input type="number" id="e3_L" value="1.000" step="0.001">
+                        <span class="unit">m</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="e3_dL">Incertidumbre (ΔL):</label>
+                        <input type="number" id="e3_dL" value="0.002" step="0.001">
+                        <span class="unit">m</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="e3_T">Período (T):</label>
+                        <input type="number" id="e3_T" value="2.006" step="0.001">
+                        <span class="unit">s</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="e3_dT">Incertidumbre (ΔT):</label>
+                        <input type="number" id="e3_dT" value="0.004" step="0.001">
+                        <span class="unit">s</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="e3_greal">Gravedad teórica (g<sub>real</sub>):</label>
+                        <input type="number" id="e3_greal" value="9.800" step="0.001">
+                        <span class="unit">m/s²</span>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="calcularEjercicio3()">Calcular Ejercicio 3</button>
+
+                <div class="results-box">
+                    <h3>Resultados y Resolución:</h3>
+                    <div class="result-item">a) Valor experimental: g<sub>exp</sub> = <span id="e3_gexp">-</span> m/s²
+                        <br>&bull; Error absoluto: E<sub>a</sub> = <span id="e3_ea">-</span> m/s²
+                        <br>&bull; Error relativo porcentual: E<sub>r</sub> = <span id="e3_er">-</span>%
+                    </div>
+                    <div class="result-item">b) Derivadas parciales:
+                        <br>&bull; ∂g / ∂L = 4π² / T² = <span id="e3_dgdL">-</span> m/s²·m⁻¹
+                        <br>&bull; ∂g / ∂T = -8π²L / T³ = <span id="e3_dgdT">-</span> m/s²·s⁻¹
+                    </div>
+                    <div class="result-item">c) Propagación del error (Δg ≈ |∂g/∂L|·ΔL + |∂g/∂T|·ΔT):
+                        <br>&bull; Δg = <span id="e3_dg">-</span> m/s²
+                        <br>&bull; <b>Análisis de coherencia:</b> <span id="e3_coherencia">-</span>
+                    </div>
+                    <div class="result-item">d) Integración con Taylor (L = 1m fijo alrededor de T<sub>0</sub> = 2s):
+                        <br>&bull; P<sub>1</sub>(T) = π²·(3 - T)
+                        <br>&bull; Estimación g(T) ≈ P<sub>1</sub>(<span id="e3_T_val">-</span>) = <span id="e3_gtaylor">-</span> m/s²
+                        <br>&bull; Discrepancia con cálculo directo: <span id="e3_taylor_diff">-</span> m/s²
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
